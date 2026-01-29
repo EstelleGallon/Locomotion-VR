@@ -9,13 +9,14 @@ using UnityEngine;
 public class ControllerHitDetector : MonoBehaviour
 {
     private bool hasTriggeredContact = false;
+    [SerializeField] private string penguinTag = "penguin";
 
 
     // Detect when the controller enters the collider of the penguin
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Trigger entered by: " + other.gameObject.name);
-        if (!other.gameObject.name.Contains("PhysicsBody"))
+        Debug.Log("Trigger entered by: " + other.gameObject.tag);
+        if (!other.gameObject.CompareTag(penguinTag))
             return;
 
         if(hasTriggeredContact)
@@ -29,7 +30,7 @@ public class ControllerHitDetector : MonoBehaviour
     // Detect when the controller exits the collider of the penguin
     void OnTriggerExit(Collider other)
     {
-        if (!other.gameObject.name.Contains("Penguin"))
+        if (!other.gameObject.CompareTag(penguinTag))
             return;
         hasTriggeredContact = false;
     }

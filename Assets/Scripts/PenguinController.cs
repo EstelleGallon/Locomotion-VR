@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PenguinController : MonoBehaviour
 {
-    [SerializeField] private float jumpForce = 1.5f;
+    [SerializeField] private float jumpForce = 2f;
     private Rigidbody rb;
     private bool isGrounded = true;
     [SerializeField] private string groundTag = "Ground";
