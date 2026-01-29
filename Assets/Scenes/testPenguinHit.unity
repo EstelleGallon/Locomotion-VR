@@ -1230,6 +1230,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f27184a35fe955489610a83b4becd66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::hitPenguin
+  penguinTag: penguin
+  controller: 1
+  minHitSpeed: 0.4
+  maxHitSpeed: 2
 --- !u!1 &319165039
 GameObject:
   m_ObjectHideFlags: 0
@@ -8027,6 +8031,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f27184a35fe955489610a83b4becd66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::hitPenguin
+  penguinTag: penguin
+  controller: 2
+  minHitSpeed: 0.4
+  maxHitSpeed: 2
 --- !u!54 &1497236333
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8394,7 +8402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.726
+      value: -0.509
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8402,7 +8410,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.146
+      value: 0.612
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8452,9 +8460,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 100000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1682316881}
     - targetCorrespondingSourceObject: {fileID: 100030, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1631155440}
@@ -8847,11 +8852,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100030, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
   m_PrefabInstance: {fileID: 1550252104}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1631155436 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400030, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
-  m_PrefabInstance: {fileID: 1550252104}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1631155440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8864,8 +8864,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f895de596beca6c4dbad1ae8060cf07c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PenguinController
-  jumpForce: 5
   groundTag: Ground
+  minJump: 2.5
+  maxJump: 6
 --- !u!1 &1636185756
 GameObject:
   m_ObjectHideFlags: 0
@@ -9179,24 +9180,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 928473581}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1682316878 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
-  m_PrefabInstance: {fileID: 1550252104}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1682316881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1682316878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63db5648064efea4fbd2d335d8f7aa69, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PenguinFollowPhysics
-  physicsBody: {fileID: 1631155436}
 --- !u!1 &1682716545
 GameObject:
   m_ObjectHideFlags: 0

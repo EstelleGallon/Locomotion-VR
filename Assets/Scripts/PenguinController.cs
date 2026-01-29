@@ -1,11 +1,13 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PenguinController : MonoBehaviour
 {
-    [SerializeField] private float jumpForce = 2f;
     private Rigidbody rb;
     private bool isGrounded = true;
     [SerializeField] private string groundTag = "Ground";
+    [SerializeField] private float minJump = 2.5f;
+    [SerializeField] private float maxJump = 6f;
 
     void Awake()
     {
@@ -23,13 +25,14 @@ public class PenguinController : MonoBehaviour
         
     }
 
-    public void jump()
+    public void jump(float strength)
     {
         if(!isGrounded) return;
 
         isGrounded = false;
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
-        //rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
+        float jumpVel = Mathf.Lerp(minJump, maxJump, strength);
+
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpVel, rb.linearVelocity.z);
     }
 
 
