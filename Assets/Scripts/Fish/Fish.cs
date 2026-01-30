@@ -1,38 +1,79 @@
+using Oculus.Interaction;
+using Oculus.Interaction.HandGrab;
+using System.Collections;
 using UnityEngine;
 
 public class Fish : MonoBehaviour
 {
-    private bool isNearRodTip;
-    private FishingRod rod;
-    [SerializeField] private FishBucket bucket;
+    private Vector3 originalLocalPosition;
+    private Quaternion originalLocalRotation;
+    private Transform originalParent;
+
+    private bool hasAttached = false;
+    private bool hasReset = false;
+
+    private void Awake()
+    {
+        originalParent = transform.parent;
+        originalLocalPosition = transform.localPosition;
+        originalLocalRotation = transform.localRotation;
+    }
+
+    private void Update()
+    {
+        if(transform.position.y < -10.0f)
+        {
+            transform.position = originalLocalPosition;
+            ResetFish();
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (hasReset)
+            return;
+
+        if(collision.collider.CompareTag("Ground"))
+        {
+            hasReset = true;
+            ResetFish();
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Fish entered trigger with: " + other.name);
+        if (hasAttached)
+            return;
+
         if (other.CompareTag("RodTip"))
         {
-            rod = other.GetComponentInParent<FishingRod>();
-            isNearRodTip = true;
-            OnReleased();
-            bucket.ResetBucket();
+            FishingRod rod = other.GetComponentInParent<FishingRod>();
+            if (rod == null)
+                return;
+
+            hasAttached = true;
+
+            // Enable fish on rod
+            rod.AttachFish(this);
+
+            // Reset this fish back into bucket
+            ResetFish();
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private void ResetFish()
     {
-        if (other.CompareTag("RodTip"))
-        {
-            isNearRodTip = false;
-            rod = null;
-        }
+        // Move back to original place
+        transform.SetParent(originalParent);
+        transform.localPosition = originalLocalPosition;
+        transform.localRotation = originalLocalRotation;
+
+        hasReset = false;
     }
 
-    public void OnReleased()
+    public void AllowReuse()
     {
-        if (isNearRodTip && rod != null)
-        {
-            rod.AttachFish();
-            Destroy(gameObject);
-        }
+        hasAttached = false;
+        hasReset = false;
     }
 }

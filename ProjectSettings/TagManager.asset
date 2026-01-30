@@ -7,6 +7,8 @@ TagManager:
   - Ground
   - penguin
   - RodTip
+  - objectT
+  - coin
   layers:
   - Default
   - TransparentFX
