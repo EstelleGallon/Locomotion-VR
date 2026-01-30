@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: a1cb86ca-b289-490d-a093-95f39f0419db
+  instanceId: dbdf3dd0-0cb8-41a9-bf62-c8a0a8098f3c
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -1474,7 +1474,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 5817f7c0-f2a5-45f9-a5ca-64264e0166e8
-  instanceId: 9c63392c-2b2c-49c7-bb1e-6b3bd4b40261
+  instanceId: 392d3c23-fc9b-40bb-b3df-18ab43058ea1
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -4730,38 +4730,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7491053668062582118}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3966931514438592700
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3550941157514619062}
-  m_Layer: 0
-  m_Name: PenguinPivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3550941157514619062
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3966931514438592700}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7637115, z: 0, w: 0.6455577}
-  m_LocalPosition: {x: 0, y: -0.656, z: -0.4380002}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5471887016117621569}
-  m_Father: {fileID: 7285967129032559720}
-  m_LocalEulerAnglesHint: {x: 0, y: 99.585, z: 0}
 --- !u!1 &4040251983176463252
 GameObject:
   m_ObjectHideFlags: 0
@@ -5023,7 +4991,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7697547998627013271}
-  - {fileID: 3550941157514619062}
+  - {fileID: 5471887016117621569}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &721899860972155990
@@ -5038,7 +5006,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b0383d3b7b322c438fbc424f4bfb71c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowFish
-  fishObject: {fileID: 0}
+  fishObject: {fileID: 1245391404016769517}
   penguinTransform: {fileID: 5471887016117621569}
   followSpeed: 0.1
   eatDistance: 0.5
@@ -6558,7 +6526,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: e47682b9-c270-40b1-b16d-90b627a5ce1b
-  instanceId: 8c03b043-dc43-4db2-a692-e4e67cb8ab97
+  instanceId: 26d31d8f-a368-415d-a4c5-1067ebccb52c
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 
@@ -11031,6 +10999,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1289154625971865269, guid: b958e4f7e3a019f40b1fa8e314bd4768, type: 3}
   m_PrefabInstance: {fileID: 1336048215281820740}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1245391404016769517 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 270809885050174889, guid: b958e4f7e3a019f40b1fa8e314bd4768, type: 3}
+  m_PrefabInstance: {fileID: 1336048215281820740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3340245275913150949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11150,7 +11123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Meta.XR.BuildingBlocks::Meta.XR.BuildingBlocks.BuildingBlock
   blockId: 81f55626-5fad-45e9-a1df-184f330da7ba
-  instanceId: d4248844-5dea-4928-a647-f3299629fc9b
+  instanceId: 9b17d54f-634a-446a-b829-1580a0159bae
   version: 1
   installationRoutineCheckpoint:
     _installationRoutineId: 2063f481-1b63-4eda-9ee8-a00df98536bc
@@ -11161,7 +11134,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3550941157514619062}
+    m_TransformParent: {fileID: 7285967129032559720}
     m_Modifications:
     - target: {fileID: 100000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_Name
@@ -11241,11 +11214,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.12
+      value: 0.12000001
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.12
+      value: 0.12000001
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalScale.z
@@ -11257,27 +11230,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.656
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.4380002
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.4564782
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.5400256
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.5400256
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071068
+      value: 0.4564782
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 28f113bc1593119448bfebc93373c1ad, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

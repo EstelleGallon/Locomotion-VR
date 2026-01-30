@@ -24,6 +24,8 @@ public class FollowFish : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        rotatePlayerTowardsFish();
+
         float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
 
         // If the penguin is close to the fish, penguin eats fish and provides a boost forward
@@ -34,7 +36,7 @@ public class FollowFish : MonoBehaviour
                 Debug.Log("Distance to fish: " + distance);
                 //fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
-                transform.position += transform.right * 5.0f; // Boost forward (Lerp?)
+                transform.position += penguinTransform.forward * 5.0f;
             }
             else
             {
@@ -67,8 +69,17 @@ public class FollowFish : MonoBehaviour
 
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * 2.0f); // Move towards the target position
 
-            Quaternion lookRotation = Quaternion.LookRotation(targetPosition);
-            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * followSpeed);
+            //Quaternion lookRotation = Quaternion.LookRotation(targetPosition);
+            //transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * followSpeed);
         }
+    }
+
+    void rotatePlayerTowardsFish()
+    {
+        Vector3 directionToFish = (fishTransform.position - transform.position).normalized;
+        directionToFish.y = 0;
+
+        Quaternion targetRotation = Quaternion.LookRotation(directionToFish);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, Time.deltaTime * followSpeed);
     }
 }
