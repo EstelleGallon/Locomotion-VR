@@ -4,13 +4,17 @@ public class Fish : MonoBehaviour
 {
     private bool isNearRodTip;
     private FishingRod rod;
+    [SerializeField] private FishBucket bucket;
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Fish entered trigger with: " + other.name);
         if (other.CompareTag("RodTip"))
         {
             rod = other.GetComponentInParent<FishingRod>();
             isNearRodTip = true;
+            OnReleased();
+            bucket.ResetBucket();
         }
     }
 

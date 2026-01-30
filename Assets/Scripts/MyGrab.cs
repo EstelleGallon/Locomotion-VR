@@ -1,61 +1,58 @@
 using UnityEngine;
-using UnityEngine.Events;
 
 public class MyGrab : MonoBehaviour
 {
     public OVRInput.Controller controller;
-
-    [Header("Grab Events")]
-    public UnityEvent<GameObject> OnGrab;
-    public UnityEvent<GameObject> OnRelease;
-
     private float triggerValue;
     private bool isInCollider;
     private bool isSelected;
     private GameObject selectedObj;
+    public SelectionTaskMeasure selectionTaskMeasure;
 
     void Update()
     {
         triggerValue = OVRInput.Get(OVRInput.Axis1D.PrimaryHandTrigger, controller);
 
-        if (!isInCollider || selectedObj == null) return;
-
-        if (!isSelected && triggerValue > 0.95f)
+        if (isInCollider)
         {
-            Grab();
+            if (!isSelected && triggerValue > 0.95f)
+            {
+                isSelected = true;
+                selectedObj.transform.parent.transform.parent = transform;
+            }
+            else if (isSelected && triggerValue < 0.95f)
+            {
+                isSelected = false;
+                selectedObj.transform.parent.transform.parent = null;
+            }
         }
-        else if (isSelected && triggerValue < 0.95f)
-        {
-            Release();
-        }
-    }
-
-    void Grab()
-    {
-        isSelected = true;
-        selectedObj.transform.parent.transform.parent = transform;
-        OnGrab?.Invoke(selectedObj);
-    }
-
-    void Release()
-    {
-        isSelected = false;
-        selectedObj.transform.parent.transform.parent = null;
-        OnRelease?.Invoke(selectedObj);
     }
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("objectT"))
+        if (other.gameObject.CompareTag("objectT"))
         {
             isInCollider = true;
             selectedObj = other.gameObject;
+        }
+        else if (other.gameObject.CompareTag("selectionTaskStart"))
+        {
+            if (!selectionTaskMeasure.isCountdown)
+            {
+                selectionTaskMeasure.isTaskStart = true;
+                selectionTaskMeasure.StartOneTask();
+            }
+        }
+        else if (other.gameObject.CompareTag("done"))
+        {
+            selectionTaskMeasure.isTaskStart = false;
+            selectionTaskMeasure.EndOneTask();
         }
     }
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("objectT"))
+        if (other.gameObject.CompareTag("objectT"))
         {
             isInCollider = false;
             selectedObj = null;
