@@ -1,5 +1,6 @@
 using Oculus.Interaction.Samples;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 
 public class FollowFish : MonoBehaviour
@@ -14,6 +15,8 @@ public class FollowFish : MonoBehaviour
     [SerializeField] private float minFollowDistance;
     [SerializeField] private float angle;
 
+    private Transform playerAnchor; // always the parent of the penguin
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,6 +27,7 @@ public class FollowFish : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         rotatePlayerTowardsFish();
 
         float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);

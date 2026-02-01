@@ -28,7 +28,10 @@ public class PenguinController : MonoBehaviour
 
     public void jump(float strength)
     {
-        if(!isGrounded) return;
+        Debug.Log("PenguinController: Requested jump with strength " + strength);
+        if (!isGrounded) return;
+
+        Debug.Log("PenguinController: jump with strength " + strength);
 
         isGrounded = false;
         float jumpVel = Mathf.Lerp(minJump, maxJump, strength);

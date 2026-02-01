@@ -20,10 +20,16 @@ public class ControllerHitDetector : MonoBehaviour
     // Detect when the controller enters the collider of the penguin
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("ControllerHitDetector: OnTriggerEnter with " + other.gameObject.name);
+        Debug.Log("ControllerHitDetector: Other tag is " + other.gameObject.tag);
+        Debug.Log("ControllerHitDetector: Penguin tag is " + penguinTag);
+        Debug.Log(other.gameObject.CompareTag(penguinTag) ? "Tags match!" : "Tags do not match.");
+        // Equals(other.gameObject.tag, penguinTag)
         if (!other.gameObject.CompareTag(penguinTag))
             return;
 
-        if(hasTriggeredContact)
+        Debug.Log("hasTriggeredContact: " + hasTriggeredContact);
+        if (hasTriggeredContact)
             return;
 
 
@@ -38,6 +44,7 @@ public class ControllerHitDetector : MonoBehaviour
         
         var penguin = other.gameObject.GetComponentInParent<PenguinController>();
         if (penguin != null) penguin.jump(strength);
+        else Debug.LogWarning("PenguinController component not found on the penguin object.");
 
         OVRInput.SetControllerVibration(0.2f, 0.8f, controller);
         Invoke("stopHaptics", 0.1f);
