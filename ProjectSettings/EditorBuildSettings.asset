@@ -8,9 +8,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/FishScene.unity
     guid: e6c7a3e0319343c42a6b3b0d6baa9614
+  - enabled: 1
+    path: Assets/Scenes/testPenguinHit.unity
+    guid: 99c5c1528ed76884494d6650341348ad
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1c323800c61c8d240ba32e850d5ad612, type: 2}

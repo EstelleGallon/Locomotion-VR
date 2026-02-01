@@ -83,21 +83,36 @@
 
 
 using UnityEngine;
+using Oculus.Interaction;
 
 public class Fish : MonoBehaviour
 {
     [SerializeField] private Transform fishAnchor;
 
     private Rigidbody rb;
-    private bool isGrabbed;
-    private bool isAvailable = true;
+    private Grabbable grabbable;
+
+    private bool isGrabbed = false;
+    private bool isAvailable = true; // can be hooked
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        grabbable = GetComponent<Grabbable>();
+
         rb.isKinematic = true;
+
+        grabbable.WhenPointerEventRaised += OnPointerEvent;
+
         SnapToSocket();
+        Debug.Log("Fish Awake, isAvailable: " + isAvailable + ", isGrabbed: " + isGrabbed);
     }
+
+        private void Update()
+    {
+        isGrabbed = grabbable.SelectingPoints.Count > 0;
+    }
+
 
     void LateUpdate()
     {
@@ -113,23 +128,46 @@ public class Fish : MonoBehaviour
         transform.rotation = fishAnchor.rotation;
     }
 
-    public void OnGrab()
+
+    private void OnDestroy()
+    {
+        if (grabbable != null)
+            grabbable.WhenPointerEventRaised -= OnPointerEvent;
+    }
+
+    private void OnPointerEvent(PointerEvent evt)
     {
         if (!isAvailable) return;
 
+        switch (evt.Type)
+        {
+            case PointerEventType.Select:
+                OnGrab();
+                break;
+
+            case PointerEventType.Unselect:
+                OnRelease();
+                break;
+        }
+    }
+
+    private void OnGrab()
+    {
         isGrabbed = true;
         rb.isKinematic = false;
     }
 
-    public void OnRelease()
+    private void OnRelease()
     {
         isGrabbed = false;
         rb.isKinematic = true;
+
+        SnapToSocket();
     }
 
     public void OnHooked()
     {
-        // Fish is now "used"
+        // when hooked onto rod, make unavailable
         isAvailable = false;
         isGrabbed = false;
         rb.isKinematic = true;
@@ -139,6 +177,7 @@ public class Fish : MonoBehaviour
 
     public void AllowReuse()
     {
+        // when penguin eats fish, make available again
         isAvailable = true;
         isGrabbed = false;
 
@@ -148,6 +187,7 @@ public class Fish : MonoBehaviour
         SnapToSocket();
     }
 
+    // when fish collides with rod tip
     private void OnTriggerEnter(Collider other)
     {
         if (!isAvailable) return;

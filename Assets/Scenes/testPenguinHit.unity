@@ -4370,7 +4370,7 @@ Transform:
   m_GameObject: {fileID: 814627579}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0, z: 0.064}
+  m_LocalPosition: {x: -0, y: -0, z: -0.062}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4778,6 +4778,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1527324144}
     m_Modifications:
+    - target: {fileID: 5001675058239216726, guid: 9f57a72fb1bb7e541ab3cdf4a5519f3d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5277096999906779692, guid: 9f57a72fb1bb7e541ab3cdf4a5519f3d, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -6538,8 +6542,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.80268, y: 0.3903, z: -0.06881}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.51, y: 1.51, z: 1.51}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 927753723}
   m_Father: {fileID: 0}
@@ -9181,6 +9185,10 @@ PrefabInstance:
     - target: {fileID: 4606018033916241696, guid: 148f4d70bbba87247b595d93ed941937, type: 3}
       propertyPath: m_Name
       value: ThrowableFish
+      objectReference: {fileID: 0}
+    - target: {fileID: 5621313463758237641, guid: 148f4d70bbba87247b595d93ed941937, type: 3}
+      propertyPath: _addNewPointsToFront
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

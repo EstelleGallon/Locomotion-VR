@@ -57,6 +57,7 @@ public class FishingRod : MonoBehaviour
         rodFish.SetActive(true);
     }
 
+    // when penguin catches fish off the rod
     public void DetachFish()
     {
         rodFish.SetActive(false);
