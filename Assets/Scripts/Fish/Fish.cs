@@ -65,7 +65,7 @@ public class Fish : MonoBehaviour
     {
         // Move back to original place
         transform.SetParent(originalParent);
-        transform.localPosition = originalLocalPosition;
+        transform.localPosition = originalLocalPosition + Vector3.up * 0.1f;
         transform.localRotation = originalLocalRotation;
 
         hasReset = false;

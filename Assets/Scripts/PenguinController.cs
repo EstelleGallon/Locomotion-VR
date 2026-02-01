@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Controls the penguin's jumping behavior
 public class PenguinController : MonoBehaviour
 {
     private Rigidbody rb;

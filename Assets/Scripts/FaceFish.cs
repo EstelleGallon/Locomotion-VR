@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class FaceFish : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private GameObject fish;
     [SerializeField] private float minDistance = 1.0f;
     private Quaternion penguinOffset;
+
     void Start()
     {
         // Compute offset based on initial rotation
@@ -16,14 +16,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void Update()
     {
         float distance = Vector3.Distance(fish.transform.position, transform.position);
-        if (distance > minDistance)
+
+        if (distance > minDistance || fish.activeSelf == false)
         {
             return;
         }
+
         // Always face the fish
         Vector3 directionToFish = fish.transform.position - transform.position;
-        // Note: the penguin has a z rotation of 90 degrees, so we need to adjust for that
-        Quaternion lookRotation = Quaternion.LookRotation(directionToFish, Vector3.up);
+        Quaternion lookRotation = Quaternion.LookRotation(directionToFish, Vector3.up); // penguin has a z rotation of 90 degrees, so we need to adjust for that
 
         // Keep z at 90 degrees
         lookRotation *= penguinOffset;

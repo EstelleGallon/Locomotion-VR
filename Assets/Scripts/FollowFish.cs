@@ -34,7 +34,7 @@ public class FollowFish : MonoBehaviour
             if (IsPenguinTooClose(distance))
             {
                 Debug.Log("Distance to fish: " + distance);
-                //fishObject.SetActive(false);
+                fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
                 transform.position += penguinTransform.forward * 5.0f;
             }
@@ -69,8 +69,6 @@ public class FollowFish : MonoBehaviour
 
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * 2.0f); // Move towards the target position
 
-            //Quaternion lookRotation = Quaternion.LookRotation(targetPosition);
-            //transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * followSpeed);
         }
     }
 
