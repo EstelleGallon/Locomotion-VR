@@ -7,7 +7,7 @@ public class FollowFish : MonoBehaviour
     [SerializeField] private GameObject fishObject;
     private Transform fishTransform;
     private Vector3 offset;
-    [SerializeField] private Transform penguinTransform;
+
 
     [SerializeField] private float followSpeed;
     [SerializeField] private float eatDistance;
@@ -18,7 +18,6 @@ public class FollowFish : MonoBehaviour
     void Start()
     {
         fishTransform = fishObject.transform;
-        //offset = transform.position - fishTransform.position;
     }
 
     // Update is called once per frame
@@ -26,7 +25,7 @@ public class FollowFish : MonoBehaviour
     {
         rotatePlayerTowardsFish();
 
-        float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
+        float distance = Vector3.Distance(fishTransform.position, transform.position);
 
         // If the penguin is close to the fish, penguin eats fish and provides a boost forward
         if (fishObject.activeSelf && IsFishInFront())
@@ -36,7 +35,7 @@ public class FollowFish : MonoBehaviour
                 Debug.Log("Distance to fish: " + distance);
                 //fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
-                transform.position += penguinTransform.forward * 5.0f;
+                transform.position += transform.forward * 5.0f;
             }
             else
             {
@@ -54,8 +53,8 @@ public class FollowFish : MonoBehaviour
     // Check if the fish is in front of the penguin (within a certain angle)
     bool IsFishInFront()
     {
-        Vector3 directionToFish = (fishTransform.position - penguinTransform.position).normalized;
-        angle = Vector3.Angle(penguinTransform.forward, directionToFish) - 90.0f;
+        Vector3 directionToFish = (fishTransform.position - transform.position).normalized;
+        angle = Vector3.Angle(transform.forward, directionToFish) - 90.0f;
         return angle < 30.0f ; // TBD
     }
 

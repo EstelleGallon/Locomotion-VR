@@ -9,6 +9,8 @@ TagManager:
   - RodTip
   - objectT
   - coin
+  - Controller
+  - banner
   layers:
   - Default
   - TransparentFX
@@ -17,7 +19,7 @@ TagManager:
   - Water
   - UI
   - 
-  - 
+  - Player
   - Penguin
   - controllerHit
   - 
