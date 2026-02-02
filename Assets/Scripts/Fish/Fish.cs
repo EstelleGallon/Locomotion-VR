@@ -5,25 +5,31 @@ using UnityEngine;
 
 public class Fish : MonoBehaviour
 {
-    private Vector3 originalLocalPosition;
-    private Quaternion originalLocalRotation;
-    private Transform originalParent;
+    //private Vector3 originalLocalPosition;
+    //private Quaternion originalLocalRotation;
+    [SerializeField] private Transform bucketTransform; // bucket
+    [SerializeField] private Vector3 bucketOffset;
+
+    private Vector3 spawnPoint;
 
     private bool hasAttached = false;
     private bool hasReset = false;
 
     private void Awake()
     {
-        originalParent = transform.parent;
-        originalLocalPosition = transform.localPosition;
-        originalLocalRotation = transform.localRotation;
+        //originalParent = transform.parent;
+        //originalLocalPosition = transform.localPosition;
+        //originalLocalRotation = transform.localRotation;
+        spawnPoint = bucketTransform.position + bucketOffset;
+
+        transform.position = spawnPoint;
     }
 
     private void Update()
     {
-        if(transform.position.y < -10.0f)
+        if(transform.position.y < -5.0f)
         {
-            transform.position = originalLocalPosition;
+            transform.position = spawnPoint;
             ResetFish();
         }
     }
@@ -64,9 +70,11 @@ public class Fish : MonoBehaviour
     private void ResetFish()
     {
         // Move back to original place
-        transform.SetParent(originalParent);
-        transform.localPosition = originalLocalPosition + Vector3.up * 0.1f;
-        transform.localRotation = originalLocalRotation;
+        //transform.SetParent(originalParent);
+        //transform.localPosition = originalLocalPosition + Vector3.up * 0.1f;
+        //transform.localRotation = originalLocalRotation;
+
+        transform.position = spawnPoint;
 
         hasReset = false;
     }
