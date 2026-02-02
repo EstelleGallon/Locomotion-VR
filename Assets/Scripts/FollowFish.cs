@@ -1,6 +1,7 @@
 using Oculus.Interaction.Samples;
 using UnityEngine;
 using UnityEngine.UIElements;
+using System.Collections;
 
 
 public class FollowFish : MonoBehaviour
@@ -18,6 +19,12 @@ public class FollowFish : MonoBehaviour
     private Vector3 offset;
     private Rigidbody rb;
 
+    // Rush parameters
+    [SerializeField] private float rushDistance = 2.5f;
+    [SerializeField] private float rushDuration = 0.25f;
+
+    private bool isRushing = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,6 +37,9 @@ public class FollowFish : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isRushing)
+            return;
+
         //rotatePlayerTowardsFish();
 
         float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
@@ -41,6 +51,7 @@ public class FollowFish : MonoBehaviour
         {
             if (IsPenguinTooClose(distance))
             {
+                FishRush();
                 Debug.Log("Distance to fish: " + distance);
                 fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
@@ -53,6 +64,42 @@ public class FollowFish : MonoBehaviour
         }
 
     }
+
+    void FishRush()
+    {
+        if (isRushing) return;
+        StartCoroutine(FishRushCoroutine());
+    }
+
+    IEnumerator FishRushCoroutine()
+    {
+        isRushing = true;
+
+        Vector3 startPos = playerAnchor.position;
+        Vector3 rushDir = penguinTransform.up;
+        rushDir.y = 0;
+        rushDir.Normalize();
+
+        Vector3 targetPos = startPos + rushDir * rushDistance;
+
+        float elapsed = 0f;
+
+        while (elapsed < rushDuration)
+        {
+            float t = elapsed / rushDuration;
+            // Optional easing (feels better than linear)
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            playerAnchor.position = Vector3.Lerp(startPos, targetPos, t);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        playerAnchor.position = targetPos;
+        isRushing = false;
+    }
+
 
 
     bool IsPenguinTooClose(float distance)
