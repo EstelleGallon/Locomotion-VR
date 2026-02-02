@@ -6,8 +6,6 @@ using UnityEngine.UIElements;
 public class FollowFish : MonoBehaviour
 {
     [SerializeField] private GameObject fishObject;
-    private Transform fishTransform;
-    private Vector3 offset;
     [SerializeField] private Transform penguinTransform;
 
     [SerializeField] private float followSpeed;
@@ -16,19 +14,23 @@ public class FollowFish : MonoBehaviour
     [SerializeField] private float angle;
 
     private Transform playerAnchor; // always the parent of the penguin
+    private Transform fishTransform;
+    private Vector3 offset;
+    private Rigidbody rb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         fishTransform = fishObject.transform;
-        //offset = transform.position - fishTransform.position;
+        offset = transform.position - fishTransform.position;
+        playerAnchor = penguinTransform.parent;
+        rb = penguinTransform.GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
     void Update()
     {
-
-        rotatePlayerTowardsFish();
+        //rotatePlayerTowardsFish();
 
         float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
 
@@ -40,7 +42,7 @@ public class FollowFish : MonoBehaviour
                 Debug.Log("Distance to fish: " + distance);
                 fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
-                transform.position += penguinTransform.forward * 5.0f;
+                rb.AddForce(penguinTransform.forward * 5.0f, ForceMode.VelocityChange);
             }
             else
             {
@@ -49,6 +51,7 @@ public class FollowFish : MonoBehaviour
         }
 
     }
+
 
     bool IsPenguinTooClose(float distance)
     {
@@ -71,17 +74,20 @@ public class FollowFish : MonoBehaviour
 
             Vector3 targetPosition = new Vector3(fishTransform.position.x, transform.position.y, fishTransform.position.z) + offset;
 
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * 2.0f); // Move towards the target position
+            Vector3 targetDir = (fishTransform.position - penguinTransform.position);
+            targetDir.y = 0;
+
+            rb.AddForce(targetDir.normalized * followSpeed, ForceMode.Acceleration);
 
         }
     }
 
-    void rotatePlayerTowardsFish()
-    {
-        Vector3 directionToFish = (fishTransform.position - transform.position).normalized;
-        directionToFish.y = 0;
+    //void rotatePlayerTowardsFish()
+    //{
+    //    Vector3 directionToFish = (fishTransform.position - transform.position).normalized;
+    //    directionToFish.y = 0;
 
-        Quaternion targetRotation = Quaternion.LookRotation(directionToFish);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, Time.deltaTime * followSpeed);
-    }
+    //    Quaternion targetRotation = Quaternion.LookRotation(directionToFish);
+    //    transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, Time.deltaTime * followSpeed);
+    //}
 }
