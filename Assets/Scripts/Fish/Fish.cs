@@ -1,55 +1,100 @@
-using Oculus.Interaction;
-using Oculus.Interaction.HandGrab;
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Fish : MonoBehaviour
 {
-    //private Vector3 originalLocalPosition;
-    //private Quaternion originalLocalRotation;
-    [SerializeField] private Transform bucketTransform; // bucket
-    [SerializeField] private Vector3 bucketOffset;
+    [SerializeField] private Transform fishSocket;
 
-    private Vector3 spawnPoint;
+    private Rigidbody rb;
+    private bool isGrabbed;
+    private bool isAvailable = true;
 
-    private bool hasAttached = false;
-    private bool hasReset = false;
-
-    private void Awake()
+    void Awake()
     {
-        //originalParent = transform.parent;
-        //originalLocalPosition = transform.localPosition;
-        //originalLocalRotation = transform.localRotation;
-        spawnPoint = bucketTransform.position + bucketOffset;
-
-        transform.position = spawnPoint;
+        rb = GetComponent<Rigidbody>();
+        SetRestingState();
+        SnapToSocket();
     }
 
-    private void Update()
+    void LateUpdate()
     {
-        if(transform.position.y < -5.0f)
+        if (isAvailable && !isGrabbed)
         {
-            transform.position = spawnPoint;
-            ResetFish();
+            SnapToSocket();
         }
     }
 
+    // Snap fish to its socket position and rotation (on top of bucket)
+    private void SnapToSocket()
+    {
+        transform.position = fishSocket.position;
+        transform.rotation = fishSocket.rotation;
+    }
+
+    // Before grabbing, fish is kinematic and not affected by gravity
+    private void SetRestingState()
+    {
+        rb.isKinematic = true;
+        rb.useGravity = false;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+    }
+
+    // When grabbed, fish is affected by physics
+    private void SetFreeState()
+    {
+        rb.isKinematic = false;
+        rb.useGravity = true;
+    }
+
+    // Called by PointableUnityEventWrapper
+    public void OnGrab()
+    {
+        isGrabbed = true;
+        SetFreeState();
+    }
+
+    // Called by PointableUnityEventWrapper
+    public void OnRelease()
+    {
+        isGrabbed = false;
+    }
+
+    public void OnHooked()
+    {
+        FishingRod fishingRod = FindObjectOfType<FishingRod>();
+        fishingRod.AttachFish(this);
+        isAvailable = false;
+        isGrabbed = false;
+        SetRestingState();
+        gameObject.SetActive(false);
+    }
+
+    public void AllowReuse()
+    {
+        isAvailable = true;
+        isGrabbed = false;
+        gameObject.SetActive(true);
+        SetRestingState();
+        SnapToSocket();
+    }
+
+
+
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (hasReset)
-            return;
 
-        if(collision.collider.CompareTag("Ground"))
+        if (collision.collider.CompareTag("Ground"))
         {
-            hasReset = true;
-            ResetFish();
+            AllowReuse();
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (hasAttached)
-            return;
+        //if (hasAttached)
+        //    return;
 
         if (other.CompareTag("RodTip"))
         {
@@ -57,31 +102,13 @@ public class Fish : MonoBehaviour
             if (rod == null)
                 return;
 
-            hasAttached = true;
+            //hasAttached = true;
 
             // Enable fish on rod
             rod.AttachFish(this);
 
             // Reset this fish back into bucket
-            ResetFish();
+            AllowReuse();
         }
-    }
-
-    private void ResetFish()
-    {
-        // Move back to original place
-        //transform.SetParent(originalParent);
-        //transform.localPosition = originalLocalPosition + Vector3.up * 0.1f;
-        //transform.localRotation = originalLocalRotation;
-
-        transform.position = spawnPoint;
-
-        hasReset = false;
-    }
-
-    public void AllowReuse()
-    {
-        hasAttached = false;
-        hasReset = false;
     }
 }

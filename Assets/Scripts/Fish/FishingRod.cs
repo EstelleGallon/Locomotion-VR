@@ -17,7 +17,7 @@ public class FishingRod : MonoBehaviour
         rodFish.SetActive(true);
     }
 
-
+    // Penguin eats the fish
     public void DetachFish()
     {
         rodFish.SetActive(false);

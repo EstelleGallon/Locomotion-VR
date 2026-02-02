@@ -11,7 +11,7 @@ public class FollowFish : MonoBehaviour
     [SerializeField] private float followSpeed;
     [SerializeField] private float eatDistance;
     [SerializeField] private float minFollowDistance;
-    [SerializeField] private float angle;
+    [SerializeField] private float maxAngle;
 
     private Transform playerAnchor; // always the parent of the penguin
     private Transform fishTransform;
@@ -33,6 +33,8 @@ public class FollowFish : MonoBehaviour
         //rotatePlayerTowardsFish();
 
         float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
+        Debug.Log("Distance to fish: " + distance);
+
 
         // If the penguin is close to the fish, penguin eats fish and provides a boost forward
         if (fishObject.activeSelf && IsFishInFront())
@@ -42,7 +44,7 @@ public class FollowFish : MonoBehaviour
                 Debug.Log("Distance to fish: " + distance);
                 fishObject.SetActive(false);
                 Debug.Log("Penguin ate the fish!");
-                rb.AddForce(penguinTransform.forward * 5.0f, ForceMode.VelocityChange);
+                playerAnchor.position += penguinTransform.forward * 5.0f;
             }
             else
             {
@@ -62,25 +64,23 @@ public class FollowFish : MonoBehaviour
     bool IsFishInFront()
     {
         Vector3 directionToFish = (fishTransform.position - penguinTransform.position).normalized;
-        angle = Vector3.Angle(penguinTransform.forward, directionToFish) - 90.0f;
-        return angle < 30.0f ; // TBD
+        float angle = Vector3.Angle(penguinTransform.forward, directionToFish) - 90.0f;
+        return angle < maxAngle; // TBD
     }
 
     void SlidePenguin(float distance)
     {
-        if (distance < minFollowDistance) // TBD
+        if (distance < minFollowDistance)
         {
-            Debug.Log("Distance to fish: " + distance);
+            Debug.Log("Moving! Distance to fish: " + distance);
 
-            Vector3 targetPosition = new Vector3(fishTransform.position.x, transform.position.y, fishTransform.position.z) + offset;
-
-            Vector3 targetDir = (fishTransform.position - penguinTransform.position);
+            Vector3 targetDir = fishTransform.position - penguinTransform.position;
             targetDir.y = 0;
 
-            rb.AddForce(targetDir.normalized * followSpeed, ForceMode.Acceleration);
-
+            playerAnchor.position += targetDir.normalized * followSpeed * Time.deltaTime;
         }
     }
+
 
     //void rotatePlayerTowardsFish()
     //{
