@@ -9,8 +9,11 @@ public class Fish : MonoBehaviour
     private bool isGrabbed;
     private bool isAvailable = true;
 
+    private FishingRod fishingRod;
+
     void Awake()
     {
+        fishingRod = Object.FindFirstObjectByType<FishingRod>();
         rb = GetComponent<Rigidbody>();
         SetRestingState();
         SnapToSocket();
@@ -62,7 +65,6 @@ public class Fish : MonoBehaviour
 
     public void OnHooked()
     {
-        FishingRod fishingRod = FindObjectOfType<FishingRod>();
         fishingRod.AttachFish(this);
         isAvailable = false;
         isGrabbed = false;

@@ -9,6 +9,10 @@ TagManager:
   - RodTip
   - objectT
   - coin
+  - banner
+  - objectInteractionTask
+  - done
+  - selectionTaskStart
   layers:
   - Default
   - TransparentFX
@@ -16,7 +20,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - banner
   - 
   - Penguin
   - controllerHit

@@ -7,43 +7,48 @@ using System.Collections;
 public class FollowFish : MonoBehaviour
 {
     [SerializeField] private GameObject fishObject;
-    [SerializeField] private Transform penguinTransform;
+    [SerializeField] private Transform penguinRoot; // Parent root of the penguin
 
     [SerializeField] private float followSpeed;
     [SerializeField] private float eatDistance;
-    [SerializeField] private float minFollowDistance;
     [SerializeField] private float maxAngle;
+    [SerializeField] private float angle;
 
-    private Transform playerAnchor; // always the parent of the penguin
+    [SerializeField] private Transform playerAnchor; // always the parent of the penguin
     private Transform fishTransform;
-    private Vector3 offset;
-    private Rigidbody rb;
 
     // Rush parameters
     [SerializeField] private float rushDistance = 2.5f;
     [SerializeField] private float rushDuration = 0.25f;
 
-    private bool isRushing = false;
+    [SerializeField] private bool isRushing = false;
+
+    [SerializeField] private Rigidbody penguinRigidBody;
+    [SerializeField] private Transform penguinHead;
+    [SerializeField] private float distance;
+    [SerializeField] private FishingRod fishingRod;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         fishTransform = fishObject.transform;
-        offset = transform.position - fishTransform.position;
-        playerAnchor = penguinTransform.parent;
-        rb = penguinTransform.GetComponent<Rigidbody>();
+        //penguinRigidBody = penguinRoot.GetComponent<Rigidbody>();
+        //penguinRoot = penguinHead;
+
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        if (isRushing)
-            return;
+        //if (isRushing)
+        //    return;
 
-        //rotatePlayerTowardsFish();
+        distance = Vector3.Distance(fishTransform.position, penguinHead.position);
+        //Debug.Log("Distance to fish: " + distance);
 
-        float distance = Vector3.Distance(fishTransform.position, penguinTransform.position);
-        Debug.Log("Distance to fish: " + distance);
+        //Debug.DrawLine(penguinRoot.position, fishTransform.position, Color.green, 1); 
 
 
         // If the penguin is close to the fish, penguin eats fish and provides a boost forward
@@ -52,13 +57,12 @@ public class FollowFish : MonoBehaviour
             if (IsPenguinTooClose(distance))
             {
                 FishRush();
-                Debug.Log("Distance to fish: " + distance);
-                fishObject.SetActive(false);
-                Debug.Log("Penguin ate the fish!");
-                playerAnchor.position += penguinTransform.forward * 5.0f;
+                //Debug.Log("Distance to fish: " + distance);
+                //Debug.Log("Penguin ate the fish!");
             }
             else
             {
+                //Debug.Log("Penguin is following the fish.");
                 SlidePenguin(distance);
             }
         }
@@ -67,38 +71,45 @@ public class FollowFish : MonoBehaviour
 
     void FishRush()
     {
-        if (isRushing) return;
-        StartCoroutine(FishRushCoroutine());
-    }
-
-    IEnumerator FishRushCoroutine()
-    {
-        isRushing = true;
-
-        Vector3 startPos = playerAnchor.position;
-        Vector3 rushDir = penguinTransform.up;
-        rushDir.y = 0;
-        rushDir.Normalize();
-
-        Vector3 targetPos = startPos + rushDir * rushDistance;
-
-        float elapsed = 0f;
-
-        while (elapsed < rushDuration)
+        if (fishingRod != null)
         {
-            float t = elapsed / rushDuration;
-            // Optional easing (feels better than linear)
-            t = Mathf.SmoothStep(0f, 1f, t);
-
-            playerAnchor.position = Vector3.Lerp(startPos, targetPos, t);
-
-            elapsed += Time.deltaTime;
-            yield return null;
+            fishingRod.DetachFish();
         }
+        penguinRigidBody.AddForce(penguinRoot.forward * 5f, ForceMode.VelocityChange);
 
-        playerAnchor.position = targetPos;
-        isRushing = false;
     }
+
+    //IEnumerator FishRushCoroutine()
+    //{
+    //    isRushing = true;
+
+    //    Vector3 startPos = penguinRoot.position;
+    //    Vector3 rushDir = penguinRoot.forward;
+    //    rushDir.y = 0;
+    //    rushDir.Normalize();
+
+    //    Vector3 targetPos = startPos + rushDir * rushDistance;
+    //    float fixedY = startPos.y;
+
+    //    float elapsed = 0f;
+
+    //    while (elapsed < rushDuration)
+    //    {
+    //        float t = elapsed / rushDuration;
+    //        t = Mathf.SmoothStep(0f, 1f, t);
+
+    //        Vector3 pos = Vector3.Lerp(startPos, targetPos, t);
+    //        pos.y = fixedY;
+
+    //        penguinRoot.position = pos;
+
+    //        elapsed += Time.deltaTime;
+    //        yield return null;
+    //    }
+
+    //    penguinRoot.position = targetPos;
+    //    isRushing = false;
+    //}
 
 
 
@@ -110,31 +121,42 @@ public class FollowFish : MonoBehaviour
     // Check if the fish is in front of the penguin (within a certain angle)
     bool IsFishInFront()
     {
-        Vector3 directionToFish = (fishTransform.position - penguinTransform.position).normalized;
-        float angle = Vector3.Angle(penguinTransform.forward, directionToFish) - 90.0f;
-        return angle < maxAngle; // TBD
+        Vector3 toFish = fishTransform.position - penguinHead.position;
+        toFish.y = 0;
+
+        if (toFish.sqrMagnitude < 0.001f) return false;
+
+        angle = Vector3.Angle(penguinHead.forward, toFish);
+        return angle < maxAngle;
     }
+
+
+    void LateUpdate()
+    {
+        Debug.DrawRay(penguinHead.position, penguinHead.forward * 2f, Color.blue);
+        Debug.DrawRay(penguinHead.position, (fishTransform.position - penguinHead.position).normalized * 2f, Color.red); 
+    }
+
+
 
     void SlidePenguin(float distance)
     {
-        if (distance < minFollowDistance)
-        {
-            Debug.Log("Moving! Distance to fish: " + distance);
 
-            Vector3 targetDir = fishTransform.position - penguinTransform.position;
-            targetDir.y = 0;
+        Vector3 targetDir = fishTransform.position - penguinHead.position;
+        //targetDir.y = 0;
 
-            playerAnchor.position += targetDir.normalized * followSpeed * Time.deltaTime;
-        }
+        //if (targetDir.sqrMagnitude < 0.001f) return;
+
+        //penguinRoot.position += targetDir.normalized *
+        //followSpeed * Time.deltaTime;
+        float safeDistance = 1.5f - distance > 0.01f ? 1.5f - distance : 0.01f;
+        Vector3 temp = targetDir.normalized * ( safeDistance) * followSpeed * Time.fixedDeltaTime;
+        temp.y = 0;
+
+        penguinRigidBody.linearVelocity += temp;
+          
+        Debug.Log("Sliding penguin towards fish." + penguinRigidBody.linearVelocity);
     }
 
 
-    //void rotatePlayerTowardsFish()
-    //{
-    //    Vector3 directionToFish = (fishTransform.position - transform.position).normalized;
-    //    directionToFish.y = 0;
-
-    //    Quaternion targetRotation = Quaternion.LookRotation(directionToFish);
-    //    transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, Time.deltaTime * followSpeed);
-    //}
 }

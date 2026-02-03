@@ -2,37 +2,28 @@ using UnityEngine;
 
 public class FaceFish : MonoBehaviour
 {
-    [SerializeField] private GameObject fish;
-    [SerializeField] private float minDistance = 1.0f;
-    private Quaternion penguinOffset;
+    [SerializeField] private Transform penguinRoot;
+    [SerializeField] private Transform fish;
+    [SerializeField] private float turnSpeed = 1f;
 
-    void Start()
-    {
-        // Compute offset based on initial rotation
-        penguinOffset = transform.rotation;
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        float distance = Vector3.Distance(fish.transform.position, transform.position);
+        if (!fish.gameObject.activeSelf) return;
 
-        if (distance > minDistance || fish.activeSelf == false)
-        {
-            return;
-        }
+        Vector3 dir = fish.position - penguinRoot.position;
+        dir.y = 0; // Keep only horizontal direction
 
-        // Always face the fish
-        Vector3 directionToFish = fish.transform.position - transform.position;
-        Quaternion lookRotation = Quaternion.LookRotation(directionToFish, Vector3.up); // penguin has a z rotation of 90 degrees, so we need to adjust for that
+        if (dir.sqrMagnitude < 0.1f) return; // Avoid zero-length direction
 
-        // Keep z at 90 degrees
-        lookRotation *= penguinOffset;
+        float angle = Vector3.Angle(penguinRoot.forward, dir);
+        if (angle > 30f) return; // dont turn if too far
 
-        Vector3 euler = lookRotation.eulerAngles;
-        euler.z = 90.0f;
+        Quaternion targetRot = Quaternion.LookRotation(dir);
 
-        // smooth rotation
-        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(euler), Time.deltaTime * 2.0f);
+        penguinRoot.rotation = Quaternion.Slerp(
+            penguinRoot.rotation,
+            targetRot,
+            Time.deltaTime * turnSpeed
+        );
     }
 }
