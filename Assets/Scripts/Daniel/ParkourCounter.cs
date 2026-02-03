@@ -25,9 +25,9 @@ public class ParkourCounter : MonoBehaviour
     public Vector3 currentRespawnPos;
 
     public float timeCounter;
-    private float part1Time;
-    private float part2Time;
-    private float part3Time;
+    public float part1Time;
+    public float part2Time;
+    public float part3Time;
     public int coinCount;
     
     private int part1Count; // 17
