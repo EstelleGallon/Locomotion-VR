@@ -10,6 +10,7 @@ public class Fish : MonoBehaviour
     private bool isAvailable = true;
 
     private FishingRod fishingRod;
+    [SerializeField] private Transform handPosition;
 
     void Awake()
     {
@@ -23,8 +24,36 @@ public class Fish : MonoBehaviour
     {
         if (isAvailable && !isGrabbed)
         {
+            Debug.Log("Snapping fish to socket");
             SnapToSocket();
         }
+    }
+
+
+
+    private void Update()
+    {
+        if (OVRInput.Get(OVRInput.Button.PrimaryIndexTrigger))
+        {
+            OnGrab();
+        }
+
+        if (isGrabbed)
+        {
+            SnapToHand();
+        }
+
+        if (isGrabbed && !OVRInput.Get(OVRInput.Button.PrimaryIndexTrigger))
+        {
+            OnRelease();
+        }
+
+    }
+
+    private void SnapToHand()
+    {
+        transform.position = handPosition.position;
+        transform.rotation = handPosition.rotation;
     }
 
     // Snap fish to its socket position and rotation (on top of bucket)
@@ -53,6 +82,7 @@ public class Fish : MonoBehaviour
     // Called by PointableUnityEventWrapper
     public void OnGrab()
     {
+        Debug.Log("Fish grabbed");
         isGrabbed = true;
         SetFreeState();
     }
@@ -60,7 +90,13 @@ public class Fish : MonoBehaviour
     // Called by PointableUnityEventWrapper
     public void OnRelease()
     {
+        Debug.Log("Fish released");
         isGrabbed = false;
+    }
+
+    public void OnHover()
+    {
+        Debug.Log("Hovering over fish");
     }
 
     public void OnHooked()
