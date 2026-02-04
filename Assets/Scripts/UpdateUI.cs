@@ -8,6 +8,8 @@ public class UpdateUI : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI timerText;
     [SerializeField] private TextMeshProUGUI coinText;
+
+    
     [SerializeField] private TextMeshProUGUI timerPart1Text;
     [SerializeField] private TextMeshProUGUI timerPart2Text;
     [SerializeField] private TextMeshProUGUI timerPart3Text;
@@ -18,13 +20,7 @@ public class UpdateUI : MonoBehaviour
     private float timerPart2 = 0f;
     private float timerPart3 = 0f;
     private int coinCount = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
 
-    }
-
-    // Update is called once per frame
     void Update()
     {
         coinCount = parkourControl.coinCount;

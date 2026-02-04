@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Controls the penguin's jumping behavior
-public class PenguinController : MonoBehaviour
+public class PenguinJump : MonoBehaviour
 {
     private Rigidbody rb;
     private bool isGrounded = true;
@@ -14,24 +14,11 @@ public class PenguinController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    
+    // Makes the penguin jump with a strength between 0 and 1
     public void jump(float strength)
     {
-        Debug.Log("PenguinController: Requested jump with strength " + strength);
         if (!isGrounded) return;
-
-        Debug.Log("PenguinController: jump with strength " + strength);
 
         isGrounded = false;
         float jumpVel = Mathf.Lerp(minJump, maxJump, strength);
@@ -39,7 +26,7 @@ public class PenguinController : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpVel, rb.linearVelocity.z);
     }
 
-
+    // Detect collision with the ground, penguin can jump again
     private void OnCollisionEnter(Collision collision)
     {
         if(collision.gameObject.CompareTag("Ground"))
